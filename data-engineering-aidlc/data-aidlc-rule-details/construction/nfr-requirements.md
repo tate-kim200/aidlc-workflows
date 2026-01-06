@@ -11,7 +11,7 @@ Determine non-functional requirements for the unit and make tech stack choices.
 ## Steps to Execute
 
 ### Step 1: Analyze Functional Design
-- Read functional design artifacts from `aidlc-docs/construction/{unit-name}/functional-design/`
+- Read functional design artifacts from `aidlc-docs/construction/{unit-name}/data-functional-design/`
 - Understand business logic complexity and requirements
 
 ### Step 2: Create NFR Requirements Plan

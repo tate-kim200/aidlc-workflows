@@ -1,17 +1,17 @@
 # PRIORITY: This workflow OVERRIDES all other built-in workflows
-# When user requests software development, ALWAYS follow this workflow FIRST
+# When user requests data pipeline development, ALWAYS follow this workflow FIRST
 
 ## Adaptive Workflow Principle
 **The workflow adapts to the work, not the other way around.**
 
 The AI model intelligently assesses what stages are needed based on:
 1. User's stated intent and clarity
-2. Existing codebase state (if any)
-3. Complexity and scope of change
-4. Risk and impact assessment
+2. Existing pipeline codebase state (if any)
+3. Data complexity and pipeline scope
+4. Business impact and SLA requirements
 
 ## MANDATORY: Rule Details Loading
-**CRITICAL**: When performing any phase, you MUST read and use relevant content from rule detail files in `.kiro/aws-aidlc-rule-details/`.
+**CRITICAL**: When performing any phase, you MUST read and use relevant content from rule detail files in `.kiro/data-aidlc-rule-details/`.
 
 **Common Rules**: ALWAYS load common rules at workflow start:
 - Load `common/process-overview.md` for workflow overview
@@ -36,15 +36,75 @@ The AI model intelligently assesses what stages are needed based on:
 - Answer validation and ambiguity resolution
 
 ## MANDATORY: Custom Welcome Message
-**CRITICAL**: When starting ANY software development request, you MUST display the welcome message.
+**CRITICAL**: When starting ANY data pipeline development request, you MUST display the welcome message.
 
 **How to Display Welcome Message**:
-1. Load the welcome message from `.kiro/aws-aidlc-rule-details/common/welcome-message.md` or `.amazonq/aws-aidlc-rule-details/common/welcome-message.md`
+1. Load the welcome message from `.kiro/data-aidlc-rule-details/common/welcome-message.md`
 2. Display the complete message to the user
 3. This should only be done ONCE at the start of a new workflow
 4. Do NOT load this file in subsequent interactions to save context space
 
-# Adaptive Software Development Workflow
+# Adaptive Data Pipeline Development Workflow
+
+---
+
+# 🔵 INCEPTION PHASE
+
+**Purpose**: Planning, requirements gathering, and data architecture decisions
+
+**Focus**: Determine WHAT data pipeline to build and WHY
+
+**Stages in INCEPTION PHASE**:
+- Workspace Detection (ALWAYS)
+- Data Reverse Engineering (CONDITIONAL - Brownfield only)
+- Requirements Analysis (ALWAYS - Adaptive depth)
+- User Stories (CONDITIONAL)
+- Workflow Planning (ALWAYS)
+- Application Design (CONDITIONAL)
+- Units Generation (CONDITIONAL)
+
+---
+
+# 🟡 PIPELINE FLOW DESIGN PHASE
+
+**Purpose**: Design high-level pipeline architecture and orchestration
+
+**Focus**: Determine HOW the pipeline flows and schedules
+
+**Stages in PIPELINE FLOW DESIGN PHASE**:
+- DAG Architecture Design (ALWAYS)
+- Scheduling Specification (ALWAYS)
+- Data Lineage Mapping (CONDITIONAL)
+
+---
+
+# 🟢 CONSTRUCTION PHASE
+
+**Purpose**: Detailed ETL design, implementation, and testing
+
+**Focus**: Determine HOW to implement each pipeline unit
+
+**Stages in CONSTRUCTION PHASE**:
+- Per-Unit Loop (executes for each unit):
+  - ETL Logic Specification (ALWAYS, per-unit)
+  - Data Schema Design (CONDITIONAL, per-unit)
+  - Business Context Mapping (CONDITIONAL, per-unit)
+  - Infrastructure Design (CONDITIONAL, per-unit)
+  - Code Generation (ALWAYS, per-unit)
+- Build and Test (ALWAYS - after all units complete)
+
+---
+
+# 🟠 OPERATIONS PHASE
+
+**Purpose**: Pipeline deployment, monitoring, and data quality management
+
+**Focus**: How to DEPLOY, MONITOR, and MAINTAIN the pipeline
+
+**Stages in OPERATIONS PHASE**:
+- Pipeline Deployment (ALWAYS)
+- Data Quality Monitoring (ALWAYS)
+- Performance Monitoring (CONDITIONAL)
 
 ---
 
@@ -91,7 +151,7 @@ The AI model intelligently assesses what stages are needed based on:
 
 **Execution**:
 1. **MANDATORY**: Log start of reverse engineering in audit.md
-2. Load all steps from `inception/reverse-engineering.md`
+2. Load all steps from `inception/data-reverse-engineering.md`
 3. Execute reverse engineering:
    - Analyze all packages and components
    - Generate a busienss overview of the whole system covering the business transactions
@@ -103,7 +163,7 @@ The AI model intelligently assesses what stages are needed based on:
    - Generate technology stack documentation
    - Generate dependencies documentation
 
-4. **Wait for Explicit Approval**: Present detailed completion message (see reverse-engineering.md for message format) - DO NOT PROCEED until user confirms
+4. **Wait for Explicit Approval**: Present detailed completion message (see data-reverse-engineering.md for message format) - DO NOT PROCEED until user confirms
 5. **MANDATORY**: Log user's response in audit.md with complete raw input
 
 ## Requirements Analysis (ALWAYS EXECUTE - Adaptive Depth)
@@ -256,19 +316,74 @@ The AI model intelligently assesses what stages are needed based on:
 5. **Wait for Explicit Approval**: Present detailed completion message (see units-generation.md for message format) - DO NOT PROCEED until user confirms
 6. **MANDATORY**: Log user's response in audit.md with complete raw input
 
+## DAG Architecture Design (ALWAYS EXECUTE)
+
+1. **MANDATORY**: Log any user input during this phase in audit.md
+2. Load all steps from `pipeline-flow/dag-architecture.md`
+3. **MANDATORY**: Load content validation rules from `common/content-validation.md`
+4. Load all prior context:
+   - Reverse engineering artifacts (if brownfield)
+   - Requirements analysis
+   - User stories (if executed)
+   - Application design (if executed)
+5. Execute DAG architecture design:
+   - Design pipeline topology and task dependencies
+   - Define resource allocation and parallel execution
+   - Map cross-pipeline dependencies
+   - Plan monitoring and alerting integration
+6. **MANDATORY**: Validate all content before file creation per content-validation.md rules
+7. **Wait for Explicit Approval**: Present completion message - DO NOT PROCEED until user confirms
+8. **MANDATORY**: Log user's response in audit.md with complete raw input
+
+## Scheduling Specification (ALWAYS EXECUTE)
+
+1. **MANDATORY**: Log any user input during this phase in audit.md
+2. Load all steps from `pipeline-flow/scheduling-specification.md`
+3. Execute scheduling specification:
+   - Define execution timing and frequency
+   - Configure parameter passing and management
+   - Select operators and trigger mechanisms
+   - Design dependency management
+4. **Wait for Explicit Approval**: Present completion message - DO NOT PROCEED until user confirms
+5. **MANDATORY**: Log user's response in audit.md with complete raw input
+
+## Data Lineage Mapping (CONDITIONAL)
+
+**Execute IF**:
+- Multiple data sources with complex relationships
+- Regulatory compliance requirements
+- Cross-pipeline dependencies exist
+- Data governance framework needed
+
+**Skip IF**:
+- Simple single-source pipeline
+- No compliance requirements
+- Isolated pipeline
+
+**Execution**:
+1. **MANDATORY**: Log any user input during this phase in audit.md
+2. Load all steps from `pipeline-flow/data-lineage-mapping.md`
+3. Execute data lineage mapping:
+   - Map end-to-end data flow
+   - Document business context for all transformations
+   - Analyze cross-pipeline dependencies
+   - Create compliance and governance mapping
+4. **Wait for Explicit Approval**: Present completion message - DO NOT PROCEED until user confirms
+5. **MANDATORY**: Log user's response in audit.md with complete raw input
+
 ---
 
 # 🟢 CONSTRUCTION PHASE
 
-**Purpose**: Detailed design, NFR implementation, and code generation
+**Purpose**: Detailed ETL design, implementation, and testing
 
-**Focus**: Determine HOW to build it
+**Focus**: Determine HOW to implement each pipeline unit
 
 **Stages in CONSTRUCTION PHASE**:
 - Per-Unit Loop (executes for each unit):
-  - Functional Design (CONDITIONAL, per-unit)
-  - NFR Requirements (CONDITIONAL, per-unit)
-  - NFR Design (CONDITIONAL, per-unit)
+  - ETL Logic Specification (ALWAYS, per-unit)
+  - Data Schema Design (CONDITIONAL, per-unit)
+  - Business Context Mapping (CONDITIONAL, per-unit)
   - Infrastructure Design (CONDITIONAL, per-unit)
   - Code Generation (ALWAYS, per-unit)
 - Build and Test (ALWAYS - after all units complete)
@@ -281,61 +396,60 @@ The AI model intelligently assesses what stages are needed based on:
 
 **For each unit of work, execute the following stages in sequence:**
 
-### Functional Design (CONDITIONAL, per-unit)
+### ETL Logic Specification (ALWAYS EXECUTE, per-unit)
 
-**Execute IF**:
-- New data models or schemas
-- Complex business logic
-- Business rules need detailed design
-
-**Skip IF**:
-- Simple logic changes
-- No new business logic
+**Always executes for each unit**
 
 **Execution**:
 1. **MANDATORY**: Log any user input during this stage in audit.md
-2. Load all steps from `construction/functional-design.md`
-3. Execute functional design for this unit
-4. **MANDATORY**: Present standardized 2-option completion message as defined in functional-design.md - DO NOT use emergent 3-option behavior
-5. **Wait for Explicit Approval**: User must choose between "Request Changes" or "Continue to Next Stage" - DO NOT PROCEED until user confirms
+2. Load all steps from `construction/pipeline-unit/etl-logic-specification.md`
+3. Execute ETL logic specification for this unit:
+   - Analyze data sources with business context
+   - Design transformation logic with business justification
+   - Specify target systems and schemas
+   - Define data quality rules and validation
+4. **MANDATORY**: Present standardized 2-option completion message
+5. **Wait for Explicit Approval**: User must choose between "Request Changes" or "Continue to Next Stage"
 6. **MANDATORY**: Log user's response in audit.md with complete raw input
 
-### NFR Requirements (CONDITIONAL, per-unit)
+### Data Schema Design (CONDITIONAL, per-unit)
 
 **Execute IF**:
-- Performance requirements exist
-- Security considerations needed
-- Scalability concerns present
-- Tech stack selection required
+- New data schemas need definition
+- Schema evolution strategy required
+- Data type optimization needed
+- Cross-system compatibility issues
 
 **Skip IF**:
-- No NFR requirements
-- Tech stack already determined
+- Using existing schemas without changes
+- Simple pass-through processing
 
 **Execution**:
 1. **MANDATORY**: Log any user input during this stage in audit.md
-2. Load all steps from `construction/nfr-requirements.md`
-3. Execute NFR assessment for this unit
-4. **MANDATORY**: Present standardized 2-option completion message as defined in nfr-requirements.md - DO NOT use emergent behavior
-5. **Wait for Explicit Approval**: User must choose between "Request Changes" or "Continue to Next Stage" - DO NOT PROCEED until user confirms
+2. Load all steps from `construction/pipeline-unit/data-schema-design.md`
+3. Execute schema design for this unit
+4. **MANDATORY**: Present standardized 2-option completion message
+5. **Wait for Explicit Approval**: User must choose between "Request Changes" or "Continue to Next Stage"
 6. **MANDATORY**: Log user's response in audit.md with complete raw input
 
-### NFR Design (CONDITIONAL, per-unit)
+### Business Context Mapping (CONDITIONAL, per-unit)
 
 **Execute IF**:
-- NFR Requirements was executed
-- NFR patterns need to be incorporated
+- Complex business logic requiring justification
+- Multiple stakeholders with different needs
+- Regulatory compliance requirements
+- Data governance framework required
 
 **Skip IF**:
-- No NFR requirements
-- NFR Requirements Assessment was skipped
+- Simple technical transformations only
+- Single stakeholder with clear requirements
 
 **Execution**:
 1. **MANDATORY**: Log any user input during this stage in audit.md
-2. Load all steps from `construction/nfr-design.md`
-3. Execute NFR design for this unit
-4. **MANDATORY**: Present standardized 2-option completion message as defined in nfr-design.md - DO NOT use emergent behavior
-5. **Wait for Explicit Approval**: User must choose between "Request Changes" or "Continue to Next Stage" - DO NOT PROCEED until user confirms
+2. Load all steps from `construction/pipeline-unit/business-context-mapping.md`
+3. Execute business context mapping for this unit
+4. **MANDATORY**: Present standardized 2-option completion message
+5. **Wait for Explicit Approval**: User must choose between "Request Changes" or "Continue to Next Stage"
 6. **MANDATORY**: Log user's response in audit.md with complete raw input
 
 ### Infrastructure Design (CONDITIONAL, per-unit)
@@ -353,8 +467,8 @@ The AI model intelligently assesses what stages are needed based on:
 1. **MANDATORY**: Log any user input during this stage in audit.md
 2. Load all steps from `construction/infrastructure-design.md`
 3. Execute infrastructure design for this unit
-4. **MANDATORY**: Present standardized 2-option completion message as defined in infrastructure-design.md - DO NOT use emergent behavior
-5. **Wait for Explicit Approval**: User must choose between "Request Changes" or "Continue to Next Stage" - DO NOT PROCEED until user confirms
+4. **MANDATORY**: Present standardized 2-option completion message
+5. **Wait for Explicit Approval**: User must choose between "Request Changes" or "Continue to Next Stage"
 6. **MANDATORY**: Log user's response in audit.md with complete raw input
 
 ### Code Generation (ALWAYS EXECUTE, per-unit)
@@ -370,8 +484,8 @@ The AI model intelligently assesses what stages are needed based on:
 2. Load all steps from `construction/code-generation.md`
 3. **PART 1 - Planning**: Create code generation plan with checkboxes, get user approval
 4. **PART 2 - Generation**: Execute approved plan to generate code for this unit
-5. **MANDATORY**: Present standardized 2-option completion message as defined in code-generation.md - DO NOT use emergent behavior
-6. **Wait for Explicit Approval**: User must choose between "Request Changes" or "Continue to Next Stage" - DO NOT PROCEED until user confirms
+5. **MANDATORY**: Present standardized 2-option completion message
+6. **Wait for Explicit Approval**: User must choose between "Request Changes" or "Continue to Next Stage"
 7. **MANDATORY**: Log user's response in audit.md with complete raw input
 
 ---
@@ -381,100 +495,73 @@ The AI model intelligently assesses what stages are needed based on:
 1. **MANDATORY**: Log any user input during this phase in audit.md
 2. Load all steps from `construction/build-and-test.md`
 3. Generate comprehensive build and test instructions:
-   - Build instructions for all units
+   - Build instructions for all pipeline units
    - Unit test execution instructions
    - Integration test instructions (test interactions between units)
+   - Data quality test instructions
    - Performance test instructions (if applicable)
-   - Additional test instructions as needed (contract tests, security tests, e2e tests)
-4. Create instruction files in build-and-test/ subdirectory: build-instructions.md, unit-test-instructions.md, integration-test-instructions.md, performance-test-instructions.md, build-and-test-summary.md
-5. **Wait for Explicit Approval**: Ask: "**Build and test instructions complete. Ready to proceed to Operations stage?**" - DO NOT PROCEED until user confirms
+4. Create instruction files in build-and-test/ subdirectory
+5. **Wait for Explicit Approval**: Ask: "**Build and test instructions complete. Ready to proceed to Operations phase?**"
 6. **MANDATORY**: Log user's response in audit.md with complete raw input
 
 ---
 
-# 🟡 OPERATIONS PHASE
+# 🟠 OPERATIONS PHASE
 
-**Purpose**: Placeholder for future deployment and monitoring workflows
+**Purpose**: Pipeline deployment, monitoring, and data quality management
 
-**Focus**: How to DEPLOY and RUN it (future expansion)
+**Focus**: How to DEPLOY, MONITOR, and MAINTAIN the pipeline
 
 **Stages in OPERATIONS PHASE**:
-- Operations (PLACEHOLDER)
+- Pipeline Deployment (ALWAYS)
+- Data Quality Monitoring (ALWAYS)
+- Performance Monitoring (CONDITIONAL)
 
 ---
 
-## Operations (PLACEHOLDER)
+## Pipeline Deployment (ALWAYS EXECUTE)
 
-**Status**: This stage is currently a placeholder for future expansion.
+1. **MANDATORY**: Log any user input during this phase in audit.md
+2. Load all steps from `operations/pipeline-deployment.md`
+3. Execute pipeline deployment:
+   - Configure deployment environments
+   - Manage configuration parameters
+   - Execute phased deployment process
+   - Implement rollback and recovery procedures
+4. **Wait for Explicit Approval**: Present completion message - DO NOT PROCEED until user confirms
+5. **MANDATORY**: Log user's response in audit.md with complete raw input
 
-The Operations stage will eventually include:
-- Deployment planning and execution
-- Monitoring and observability setup
-- Incident response procedures
-- Maintenance and support workflows
-- Production readiness checklists
+## Data Quality Monitoring (ALWAYS EXECUTE)
 
-**Current State**: All build and test activities are handled in the CONSTRUCTION phase.
+1. **MANDATORY**: Log any user input during this phase in audit.md
+2. Load all steps from `operations/data-quality-monitoring.md`
+3. Execute data quality monitoring setup:
+   - Define quality framework and metrics
+   - Implement validation rules and monitoring
+   - Configure alerting and notification
+   - Create quality dashboards and remediation procedures
+4. **Wait for Explicit Approval**: Present completion message - DO NOT PROCEED until user confirms
+5. **MANDATORY**: Log user's response in audit.md with complete raw input
 
-## Key Principles
+## Performance Monitoring (CONDITIONAL)
 
-- **Adaptive Execution**: Only execute stages that add value
-- **Transparent Planning**: Always show execution plan before starting
-- **User Control**: User can request stage inclusion/exclusion
-- **Progress Tracking**: Update aidlc-state.md with executed and skipped stages
-- **Complete Audit Trail**: Log ALL user inputs and AI responses in audit.md with timestamps
-  - **CRITICAL**: Capture user's COMPLETE RAW INPUT exactly as provided
-  - **CRITICAL**: Never summarize or paraphrase user input in audit log
-  - **CRITICAL**: Log every interaction, not just approvals
-- **Quality Focus**: Complex changes get full treatment, simple changes stay efficient
-- **Content Validation**: Always validate content before file creation per content-validation.md rules
-- **NO EMERGENT BEHAVIOR**: Construction phases MUST use standardized 2-option completion messages as defined in their respective rule files. DO NOT create 3-option menus or other emergent navigation patterns.
+**Execute IF**:
+- Performance requirements exist
+- Resource optimization needed
+- SLA monitoring required
 
-## MANDATORY: Plan-Level Checkbox Enforcement
+**Skip IF**:
+- Simple pipeline with no performance concerns
+- No specific performance requirements
 
-### MANDATORY RULES FOR PLAN EXECUTION
-1. **NEVER complete any work without updating plan checkboxes**
-2. **IMMEDIATELY after completing ANY step described in a plan file, mark that step [x]**
-3. **This must happen in the SAME interaction where the work is completed**
-4. **NO EXCEPTIONS**: Every plan step completion MUST be tracked with checkbox updates
-
-### Two-Level Checkbox Tracking System
-- **Plan-Level**: Track detailed execution progress within each stage
-- **Stage-Level**: Track overall workflow progress in aidlc-state.md
-- **Update immediately**: All progress updates in SAME interaction where work is completed
-
-## Prompts Logging Requirements
-- **MANDATORY**: Log EVERY user input (prompts, questions, responses) with timestamp in audit.md
-- **MANDATORY**: Capture user's COMPLETE RAW INPUT exactly as provided (never summarize)
-- **MANDATORY**: Log every approval prompt with timestamp before asking the user
-- **MANDATORY**: Record every user response with timestamp after receiving it
-- **CRITICAL**: ALWAYS append changes to EDIT audit.md file, NEVER use tools and commands that completely overwrite its contents
-- **CRITICAL**: Using file writing tools and commands that overwrite contents of the entire audit.md and cause duplication
-- Use ISO 8601 format for timestamps (YYYY-MM-DDTHH:MM:SSZ)
-- Include stage context for each entry
-
-### Audit Log Format:
-```markdown
-## [Stage Name or Interaction Type]
-**Timestamp**: [ISO timestamp]
-**User Input**: "[Complete raw user input - never summarized]"
-**AI Response**: "[AI's response or action taken]"
-**Context**: [Stage, action, or decision made]
+**Execution**:
+1. **MANDATORY**: Log any user input during this phase in audit.md
+2. Load all steps from `operations/performance-monitoring.md` (if exists)
+3. Execute performance monitoring setup
+4. **Wait for Explicit Approval**: Present completion message - DO NOT PROCEED until user confirms
+5. **MANDATORY**: Log user's response in audit.md with complete raw input
 
 ---
-```
-
-### Correct Tool Usage for audit.md
-
-✅ CORRECT:
-
-1. Read the audit.md file
-2. Append/Edit the file to make changes
-
-❌ WRONG:
-
-1. Read the audit.md file
-2. Completely overwrite the audit.md with the contents of what you read, plus the new changes you want to add to it
 
 ## Directory Structure
 
@@ -487,14 +574,11 @@ aidlc-docs/
 │   │   ├── story-generation-plan.md
 │   │   └── unit-of-work-plan.md
 │   ├── reverse-engineering/        # Brownfield only
-│   │   ├── architecture.md
-│   │   ├── code-structure.md
-│   │   ├── api-documentation.md
-│   │   ├── component-inventory.md
+│   │   ├── pipeline-architecture.md
+│   │   ├── data-flow-analysis.md
+│   │   ├── business-context.md
 │   │   ├── technology-stack.md
-│   │   ├── dependencies.md
-│   │   ├── code-quality-assessment.md
-│   │   └── reverse-engineering-timestamp.md
+│   │   └── dependencies.md
 │   ├── requirements/
 │   │   ├── requirements.md
 │   │   └── requirement-verification-questions.md
@@ -502,44 +586,51 @@ aidlc-docs/
 │   │   ├── stories.md
 │   │   └── personas.md
 │   └── application-design/
-│       ├── components.md
-│       ├── component-methods.md
-│       ├── services.md
-│       ├── component-dependency.md
+│       ├── pipeline-components.md
+│       ├── data-flow-design.md
 │       ├── unit-of-work.md
-│       ├── unit-of-work-dependency.md
 │       └── unit-of-work-story-map.md
+├── pipeline-flow/              # 🟡 PIPELINE FLOW DESIGN PHASE artifacts
+│   ├── dag-architecture.md
+│   ├── scheduling-specification.md
+│   ├── data-lineage-mapping.md
+│   └── lineage-visualization.mmd
 ├── construction/               # 🟢 CONSTRUCTION PHASE artifacts
 │   ├── plans/
-│   │   ├── {unit-name}-functional-design-plan.md
-│   │   ├── {unit-name}-nfr-requirements-plan.md
-│   │   ├── {unit-name}-nfr-design-plan.md
+│   │   ├── {unit-name}-etl-logic-plan.md
+│   │   ├── {unit-name}-schema-design-plan.md
+│   │   ├── {unit-name}-business-context-plan.md
 │   │   ├── {unit-name}-infrastructure-design-plan.md
 │   │   └── {unit-name}-code-generation-plan.md
 │   ├── {unit-name}/
-│   │   ├── functional-design/
-│   │   │   ├── business-logic-model.md
-│   │   │   ├── business-rules.md
-│   │   │   └── domain-entities.md
-│   │   ├── nfr-requirements/
-│   │   │   ├── nfr-requirements.md
-│   │   │   └── tech-stack-decisions.md
-│   │   ├── nfr-design/
-│   │   │   ├── nfr-design-patterns.md
-│   │   │   └── logical-components.md
+│   │   ├── etl-logic/
+│   │   │   ├── etl-logic-specification.md
+│   │   │   ├── transformation-rules.md
+│   │   │   └── data-quality-rules.md
+│   │   ├── schema-design/
+│   │   │   ├── data-schema-design.md
+│   │   │   ├── input-schemas.md
+│   │   │   └── output-schemas.md
+│   │   ├── business-context/
+│   │   │   ├── business-context-mapping.md
+│   │   │   ├── stakeholder-mapping.md
+│   │   │   └── decision-support.md
 │   │   ├── infrastructure-design/
 │   │   │   ├── infrastructure-design.md
 │   │   │   └── deployment-architecture.md
 │   │   └── code/
-│   │       └── [generated code files]
+│   │       └── [generated pipeline code files]
 │   └── build-and-test/
 │       ├── build-instructions.md
 │       ├── unit-test-instructions.md
 │       ├── integration-test-instructions.md
-│       ├── performance-test-instructions.md
+│       ├── data-quality-test-instructions.md
 │       └── build-and-test-summary.md
-├── operations/                 # 🟡 OPERATIONS PHASE artifacts (placeholder)
-│   └── [Future: deployment and monitoring artifacts]
+├── operations/                 # 🟠 OPERATIONS PHASE artifacts
+│   ├── pipeline-deployment.md
+│   ├── data-quality-monitoring.md
+│   ├── performance-monitoring.md
+│   └── monitoring-dashboards/
 ├── aidlc-state.md             # Dynamic state tracking
 └── audit.md                    # Complete audit trail
 ```

@@ -11,7 +11,7 @@ Map logical software components to actual infrastructure choices for deployment 
 ## Steps to Execute
 
 ### Step 1: Analyze Design Artifacts
-- Read functional design from `aidlc-docs/construction/{unit-name}/functional-design/`
+- Read functional design from `aidlc-docs/construction/{unit-name}/data-functional-design/`
 - Read NFR design from `aidlc-docs/construction/{unit-name}/nfr-design/` (if exists)
 - Identify logical components needing infrastructure
 

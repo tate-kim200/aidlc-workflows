@@ -167,13 +167,13 @@ Create `aidlc-docs/inception/reverse-engineering/data-source-sink-inventory.md`:
 ## Data Lineage Map
 [Visual representation of data flow from sources to sinks]
 
-```mermaid
-graph LR
-    A[Source 1] --> B[Transform 1]
-    C[Source 2] --> B
-    B --> D[Sink 1]
-    B --> E[Sink 2]
-```
+    ```mermaid
+    graph LR
+        A[Source 1] --> B[Transform 1]
+        C[Source 2] --> B
+        B --> D[Sink 1]
+        B --> E[Sink 2]
+    ```
 
 ## Data Dependencies
 [Critical dependencies and upstream/downstream relationships]
@@ -261,13 +261,13 @@ Create `aidlc-docs/inception/reverse-engineering/data-pipeline-dependencies.md`:
 ## Pipeline Dependency Graph
 [Mermaid diagram showing pipeline dependencies and execution order]
 
-```mermaid
-graph TD
-    A[Data Collection] --> B[Data Validation]
-    B --> C[Data Transformation]
-    C --> D[Data Loading]
-    D --> E[Data Quality Checks]
-```
+    ```mermaid
+    graph TD
+        A[Data Collection] --> B[Data Validation]
+        B --> C[Data Transformation]
+        C --> D[Data Loading]
+        D --> E[Data Quality Checks]
+    ```
 
 ## Critical Path Analysis
 [Analysis of critical paths and bottlenecks in the pipeline]
@@ -280,7 +280,7 @@ graph TD
 
 ## Failure Impact Analysis
 [Impact analysis of component failures on downstream systems]
-```
+
 # Code Structure
 
 ## Build System
