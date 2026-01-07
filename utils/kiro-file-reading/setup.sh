@@ -1,7 +1,7 @@
 #!/bin/bash
 # Kiro Utils Environment Setup Script
 
-UTILS_DIR="$HOME/.kiro-utils"
+UTILS_DIR="$HOME/.kiro/kiro-utils"
 VENV_DIR="$UTILS_DIR/venv"
 
 # 가상환경 생성 (없으면)

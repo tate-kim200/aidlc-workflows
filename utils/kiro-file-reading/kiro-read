@@ -1,7 +1,7 @@
 #!/bin/bash
 # Kiro Utils Wrapper Script
 
-UTILS_DIR="$HOME/.kiro-utils"
+UTILS_DIR="$HOME/.kiro/kiro-utils"
 VENV_DIR="$UTILS_DIR/venv"
 
 # 가상환경이 없으면 설정 실행
@@ -12,4 +12,4 @@ fi
 
 # 가상환경 활성화하고 스크립트 실행
 source "$VENV_DIR/bin/activate"
-python "$UTILS_DIR/kiro_reader.py" "$@"
+python3 "$UTILS_DIR/kiro_reader.py" "$@"
