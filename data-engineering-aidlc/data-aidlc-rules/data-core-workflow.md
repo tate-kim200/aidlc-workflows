@@ -11,7 +11,7 @@ The AI model intelligently assesses what stages are needed based on:
 4. Business impact and SLA requirements
 
 ## MANDATORY: Rule Details Loading
-**CRITICAL**: When performing any phase, you MUST read and use relevant content from rule detail files in `.kiro/data-aidlc-rule-details/`.
+**CRITICAL**: When performing any phase, you MUST read and use relevant content from rule detail files in `.kiro/`.
 
 **Common Rules**: ALWAYS load common rules at workflow start:
 - Load `common/process-overview.md` for workflow overview
@@ -39,7 +39,7 @@ The AI model intelligently assesses what stages are needed based on:
 **CRITICAL**: When starting ANY data pipeline development request, you MUST display the welcome message.
 
 **How to Display Welcome Message**:
-1. Load the welcome message from `.kiro/data-aidlc-rule-details/common/welcome-message.md`
+1. Load the welcome message from `.kiro/common/welcome-message.md`
 2. Display the complete message to the user
 3. This should only be done ONCE at the start of a new workflow
 4. Do NOT load this file in subsequent interactions to save context space
@@ -402,7 +402,7 @@ The AI model intelligently assesses what stages are needed based on:
 
 **Execution**:
 1. **MANDATORY**: Log any user input during this stage in audit.md
-2. Load all steps from `construction/pipeline-unit/etl-logic-specification.md`
+2. Load all steps from `construction/etl-logic-specification.md`
 3. Execute ETL logic specification for this unit:
    - Analyze data sources with business context
    - Design transformation logic with business justification
@@ -426,7 +426,7 @@ The AI model intelligently assesses what stages are needed based on:
 
 **Execution**:
 1. **MANDATORY**: Log any user input during this stage in audit.md
-2. Load all steps from `construction/pipeline-unit/data-schema-design.md`
+2. Load all steps from `construction/data-schema-design.md`
 3. Execute schema design for this unit
 4. **MANDATORY**: Present standardized 2-option completion message
 5. **Wait for Explicit Approval**: User must choose between "Request Changes" or "Continue to Next Stage"
@@ -446,7 +446,7 @@ The AI model intelligently assesses what stages are needed based on:
 
 **Execution**:
 1. **MANDATORY**: Log any user input during this stage in audit.md
-2. Load all steps from `construction/pipeline-unit/business-context-mapping.md`
+2. Load all steps from `construction/business-context-mapping.md`
 3. Execute business context mapping for this unit
 4. **MANDATORY**: Present standardized 2-option completion message
 5. **Wait for Explicit Approval**: User must choose between "Request Changes" or "Continue to Next Stage"

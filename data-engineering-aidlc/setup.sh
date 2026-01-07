@@ -13,19 +13,8 @@ fi
 
 # 데이터 엔지니어링 AI-DLC 규칙 복사
 echo "📋 데이터 엔지니어링 AI-DLC 규칙을 복사합니다..."
-cp -R "$(dirname "$0")/aidlc-rules/"* .kiro/steering/
-
-# 유틸리티 복사
-echo "🛠️ 데이터 소스 읽기 유틸리티를 복사합니다..."
-if [ ! -d ".kiro/utils" ]; then
-    mkdir -p .kiro/utils
-fi
-cp -R "$(dirname "$0")/utils/"* .kiro/utils/
-
-# 권한 설정
-echo "🔐 실행 권한을 설정합니다..."
-find .kiro/utils -name "*.sh" -exec chmod +x {} \;
-find .kiro/utils -name "kiro-read" -exec chmod +x {} \;
+cp -R "$(dirname "$0")/data-aidlc-rules/"* .kiro/steering/
+cp -R "$(dirname "$0")/data-aidlc-rule-details/"* .kiro/
 
 echo "✅ 데이터 엔지니어링 AI-DLC 설정이 완료되었습니다!"
 echo ""

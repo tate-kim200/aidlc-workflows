@@ -1,5 +1,5 @@
 # AI-DLC Welcome Message
-
+#TODO 데엔 중심으로 수정하기
 **Purpose**: This file contains the user-facing welcome message that should be displayed ONCE at the start of any AI-DLC workflow.
 
 ---

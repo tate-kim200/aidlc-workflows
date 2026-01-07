@@ -36,7 +36,6 @@ Define task execution order:
 ### Step 2: DAG Structure Visualization
 
 #### 2.1 High-Level Flow Diagram
-[TODO] 데이터 
 ```mermaid
 graph TD
     Start([Pipeline Start]) --> CheckData{Data Available?}
