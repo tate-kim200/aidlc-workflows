@@ -56,6 +56,7 @@ The AI model intelligently assesses what stages are needed based on:
 
 **Stages in INCEPTION PHASE**:
 - Workspace Detection (ALWAYS)
+- Pipeline Discovery & Scan Planning (CONDITIONAL - Brownfield only)
 - Data Reverse Engineering (CONDITIONAL - Brownfield only)
 - Requirements Analysis (ALWAYS - Adaptive depth)
 - User Stories (CONDITIONAL)
@@ -116,6 +117,7 @@ The AI model intelligently assesses what stages are needed based on:
 
 **Stages in INCEPTION PHASE**:
 - Workspace Detection (ALWAYS)
+- Pipeline Discovery & Scan Planning (CONDITIONAL - Brownfield only)
 - Reverse Engineering (CONDITIONAL - Brownfield only)
 - Requirements Analysis (ALWAYS - Adaptive depth)
 - User Stories (CONDITIONAL)
@@ -139,32 +141,50 @@ The AI model intelligently assesses what stages are needed based on:
 6. Present completion message to user (see workspace-detection.md for message formats)
 7. Automatically proceed to next phase
 
+## Pipeline Discovery & Scan Planning (CONDITIONAL - Brownfield Only)
+
+**Execute IF**:
+- Existing codebase detected
+- Brownfield project identified
+
+**Skip IF**:
+- Greenfield project
+- No existing pipeline code
+
+**Execution**:
+1. **MANDATORY**: Log start of pipeline discovery in audit.md
+2. Load all steps from `inception/pipeline-discovery-scan-planning.md`
+3. Execute pipeline discovery:
+   - Scan workspace for pipeline files by category
+   - Generate scan targets document with file categorization
+   - Present scan plan to user with depth options
+   - Allow user modifications to scan configuration
+   - Finalize approved scan configuration
+4. **Wait for Explicit Approval**: Present scan plan completion message - DO NOT PROCEED until user confirms
+5. **MANDATORY**: Log user's response in audit.md with complete raw input
+
 ## Reverse Engineering (CONDITIONAL - Brownfield Only)
 
 **Execute IF**:
 - Existing codebase detected
-- No previous reverse engineering artifacts found
+- Pipeline Discovery & Scan Planning completed
 
 **Skip IF**:
 - Greenfield project
-- Previous reverse engineering artifacts exist
+- No approved scan configuration
 
 **Execution**:
 1. **MANDATORY**: Log start of reverse engineering in audit.md
 2. Load all steps from `inception/data-reverse-engineering.md`
-3. Execute reverse engineering:
-   - Analyze all packages and components
-   - Generate a busienss overview of the whole system covering the business transactions
-   - Generate architecture documentation
-   - Generate code structure documentation
-   - Generate API documentation
-   - Generate component inventory
-   - Generate Interaction Diagrams depicting how business transactions are implemented across components
-   - Generate technology stack documentation
-   - Generate dependencies documentation
-
-4. **Wait for Explicit Approval**: Present detailed completion message (see data-reverse-engineering.md for message format) - DO NOT PROCEED until user confirms
-5. **MANDATORY**: Log user's response in audit.md with complete raw input
+3. Load approved scan configuration from pipeline discovery stage
+4. Execute reverse engineering:
+   - Load and validate scan configuration
+   - Execute targeted analysis based on approved files and depths
+   - Generate data flow architecture (primary document)
+   - Generate data processing details (detailed analysis with business context)
+   - Generate supporting documentation (inventory, tech stack, quality)
+5. **Wait for Explicit Approval**: Present detailed completion message (see data-reverse-engineering.md for message format) - DO NOT PROCEED until user confirms
+6. **MANDATORY**: Log user's response in audit.md with complete raw input
 
 ## Requirements Analysis (ALWAYS EXECUTE - Adaptive Depth)
 

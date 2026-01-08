@@ -1,150 +1,150 @@
 # Data Pipeline Reverse Engineering
 
-**Purpose**: Analyze existing data pipeline codebase and generate comprehensive ETL/ELT design artifacts
+**Purpose**: Analyze existing data pipeline codebase using approved scan configuration and generate data flow architecture artifacts
 
-**Execute when**: Brownfield data project detected (existing pipeline code found in workspace)
+**Execute when**: Brownfield data project detected AND scan configuration approved
 
 **Skip when**: Greenfield data project (no existing pipeline code)
 
-**Rerun behavior**: Always rerun when brownfield project detected, even if artifacts exist. This ensures artifacts reflect current pipeline state
+**Prerequisites**: Pipeline Discovery & Scan Planning must be completed first
 
-## Step 1: Data Pipeline Discovery
+## Step 1: Load Scan Configuration
 
-### 1.1 Data Pipeline Workspace Scan
-- Airflow DAGs (*.py files in dags/ directory)
-- Spark jobs (*.py files with PySpark imports)
-- ETL scripts (data processing modules)
-- Data orchestration tools (Prefect, Luigi, etc.)
-- Package types: Pipeline, Processors, Connectors, Transformers, Validators
+### 1.1 Load Approved Scan Configuration
+- Load scan configuration from `aidlc-docs/inception/reverse-engineering/scan-targets.md`
+- Identify files marked for Full Analysis, Code+Comments, and Code Only
+- Apply custom exclusions and inclusions as specified
+- Respect scan depth settings for each file category
 
-### 1.2 Data Business Context Analysis
-- Core data business processes being implemented
-- Data value chain and business impact
-- Data products and their consumers
-- Business KPIs and metrics supported by the pipeline
-- Data-driven business transactions and workflows
+### 1.2 Validate Scan Targets
+- Verify all approved files still exist in workspace
+- Check file accessibility and permissions
+- Report any missing or inaccessible files to user
+- Proceed only with available files
 
-### 1.3 Data Infrastructure Discovery
+## Step 2: Execute Targeted Analysis
+
+### 2.1 Infrastructure Component Discovery
+Based on approved configuration files:
 - **Orchestration**: Airflow, Prefect, Step Functions, Glue Workflows
-- **Compute**: EMR, EMR Serverless, Glue Jobs, Lambda functions, ECS tasks
-- **Storage**: S3 buckets, data lakes, data warehouses (Redshift, Snowflake)
+- **Compute**: EMR, EMR Serverless, Glue Jobs, Lambda functions, ECS tasks  
+- **Storage**: S3 buckets, data lakes, data warehouses (Redshift, MySQL, ElasticSearch)
 - **Streaming**: Kinesis, Kafka, MSK configurations
 - **Infrastructure as Code**: CDK, Terraform, CloudFormation for data resources
 
-### 1.4 Data Processing Framework Discovery
+### 2.2 Data Movement Pattern Analysis
+Based on approved pipeline scripts:
+- **Data Sources**: APIs, databases, files, streaming sources
+- **Data Sinks**: Data warehouses, data marts, APIs, files
+- **Data Flow Paths**: Source → Transform → Target mappings
+- **Data Formats**: Parquet, JSON, CSV, Avro, Delta Lake
+- **Partitioning Strategies**: Date-based, hash-based partitioning schemes
+
+### 2.3 Processing Framework Analysis
+Based on approved code files:
 - **Batch Processing**: Spark (PySpark, Scala), Pandas, Dask
 - **Stream Processing**: Kafka Streams, Kinesis Analytics, Flink
 - **SQL Engines**: Athena, Presto, Trino queries
 - **ML Pipelines**: SageMaker, MLflow, Kubeflow configurations
 
-### 1.5 Data Architecture Discovery
-- **Data Sources**: APIs, databases, files, streaming sources
-- **Data Sinks**: Data warehouses, data marts, APIs, files
-- **Data Flow**: Extract → Transform → Load patterns
-- **Data Formats**: Parquet, JSON, CSV, Avro, Delta Lake
-- **Partitioning Strategies**: Date-based, hash-based partitioning schemes
+## Step 3: Generate Data Flow Architecture Documentation
 
-### 1.6 Data Quality & Monitoring Analysis
-- Data validation rules and quality checks
-- Data lineage tracking mechanisms
-- Monitoring and alerting configurations
-- Error handling and retry mechanisms
-- Data freshness and SLA requirements
-
-## Step 2: Generate Data Business Overview Documentation
-
-Create `aidlc-docs/inception/reverse-engineering/data-business-overview.md`:
+Create `aidlc-docs/inception/reverse-engineering/data-flow-architecture.md`:
 
 ```markdown
-# Data Business Overview
+# Data Flow Architecture
 
-## Core Data Business
-[Describe the primary data business processes and value propositions]
+## Infrastructure Overview
+[High-level infrastructure components and their roles]
 
-## Data Value Chain
-[Map how data flows through the organization to create business value]
-
-## Data Products & Consumers
-[List data products produced and their consumers/stakeholders]
-
-## Business KPIs & Metrics
-[Key performance indicators supported by the data pipeline]
-
-## Data-Driven Business Processes
-[Business processes that depend on this data pipeline]
-```
-
-## Step 3: Generate Data Pipeline Architecture Documentation
-
-Create `aidlc-docs/inception/reverse-engineering/data-pipeline-architecture.md`:
-
-```markdown
-# Data Pipeline Architecture
-
-## Pipeline Overview
-[High-level description of the data pipeline architecture]
-
-## Data Flow Diagram
-[Mermaid diagram showing data flow from sources to sinks]
-
-## Orchestration Layer
+### Orchestration Layer
 - **Tool**: [Airflow/Prefect/Step Functions/etc.]
-- **DAGs/Workflows**: [List of main workflows]
+- **DAGs/Workflows**: [List of main workflows with purposes]
 - **Scheduling**: [Scheduling patterns and dependencies]
 
-## Compute Layer
-- **Batch Processing**: [Spark/EMR/Glue jobs]
-- **Stream Processing**: [Kinesis/Kafka/MSK configurations]
-- **Serverless**: [Lambda functions for data processing]
+### Compute Layer  
+- **Batch Processing**: [Spark/EMR/Glue jobs with resource allocation]
+- **Stream Processing**: [Kinesis/Kafka/MSK with throughput specs]
+- **Serverless**: [Lambda functions with trigger patterns]
 
-## Storage Layer
-- **Data Lake**: [S3 buckets and organization]
-- **Data Warehouse**: [Redshift/Snowflake/BigQuery]
-- **Caching**: [Redis/ElastiCache for performance]
+### Storage Layer
+- **Data Lake**: [S3 buckets with organization structure]
+- **Data Warehouse**: [Redshift/Snowflake/BigQuery with schemas]
+- **Caching**: [Redis/ElastiCache for performance optimization]
 
-## Data Formats & Standards
-- **File Formats**: [Parquet/JSON/CSV/Avro/Delta]
-- **Schema Management**: [Schema registry/evolution strategy]
-- **Partitioning**: [Partitioning strategies used]
+## Data Movement Flows
+
+### Primary Data Paths
+[Mermaid diagram showing main data movement paths]
+
+    ```mermaid
+    graph LR
+        A[Source System 1] -->|Extract| B[Landing Zone]
+        C[Source System 2] -->|Extract| B
+        B -->|Transform| D[Processing Layer]
+        D -->|Load| E[Data Warehouse]
+        D -->|Load| F[Data Lake]
+        E -->|Serve| G[Analytics]
+        F -->|Serve| H[ML Pipeline]
+    ```
+
+### Data Flow Details
+| Flow Name | Source | Target | Format | Frequency | Volume | Processing |
+|-----------|--------|--------|--------|-----------|--------|------------|
+| [Name] | [System] | [System] | [Format] | [Schedule] | [Size] | [Method] |
+
+### Data Transformation Points
+| Transformation | Input Format | Output Format | Processing Logic | Tools Used |
+|----------------|--------------|---------------|------------------|------------|
+| [Name] | [Format] | [Format] | [Logic Summary] | [Spark/SQL/etc] |
+
+## Cross-References
+- **Detailed Processing Logic**: See `data-processing-details.md`
+- **Quality & Monitoring**: See `data-quality-monitoring.md`
+- **Technology Stack**: See `data-technology-stack.md`
 ```
 
-## Step 4: Generate Data Processing Components Documentation
+## Step 4: Generate Data Processing Details Documentation
 
-Create `aidlc-docs/inception/reverse-engineering/data-processing-components.md`:
+Create `aidlc-docs/inception/reverse-engineering/data-processing-details.md`:
 
 ```markdown
-# Data Processing Components
+# Data Processing Details
 
-## Extract Components
+## Processing Components Analysis
+
+### Extract Components
 [Components responsible for data extraction from various sources]
 
-| Component | Source Type | Technology | Schedule | Output Format |
-|-----------|-------------|------------|----------|---------------|
-| [Name] | [API/DB/File] | [Tool] | [Frequency] | [Format] |
+| Component | Source Type | Technology | Schedule | Output Format | Business Context |
+|-----------|-------------|------------|----------|---------------|------------------|
+| [Name] | [API/DB/File] | [Tool] | [Frequency] | [Format] | [Why needed] |
 
-## Transform Components
+### Transform Components  
 [Components responsible for data transformation and business logic]
 
-| Component | Input | Transformation Logic | Technology | Output |
-|-----------|-------|---------------------|------------|--------|
-| [Name] | [Source] | [Logic Description] | [Spark/SQL] | [Target] |
+| Component | Input | Transformation Logic | Technology | Output | Business Rationale |
+|-----------|-------|---------------------|------------|--------|-------------------|
+| [Name] | [Source] | [Logic Description] | [Spark/SQL] | [Target] | [Business reason based on Planning document] |
 
-## Load Components
+### Load Components
 [Components responsible for loading data to target systems]
 
-| Component | Target System | Load Pattern | Technology | SLA |
-|-----------|---------------|--------------|------------|-----|
-| [Name] | [Warehouse/Lake] | [Batch/Stream] | [Tool] | [Time] |
+| Component | Target System | Load Pattern | Technology | SLA | Business Impact |
+|-----------|---------------|--------------|------------|-----|-----------------|
+| [Name] | [Warehouse/Lake] | [Batch/Stream] | [Tool] | [Time] | [Impact if delayed] |
 
-## Validation Components
+### Validation Components
 [Components responsible for data quality and validation]
 
-| Component | Validation Rules | Technology | Action on Failure |
-|-----------|------------------|------------|-------------------|
-| [Name] | [Rules] | [Tool] | [Alert/Stop/Continue] |
-```
-## Step 5: Generate Data Source & Sink Inventory
+| Component | Validation Rules | Technology | Action on Failure | Business Criticality |
+|-----------|------------------|------------|-------------------|---------------------|
+| [Name] | [Rules] | [Tool] | [Alert/Stop/Continue] | [High/Medium/Low] |
 
+```
+## Step 5: Generate Supporting Documentation
+
+### 5.1 Data Source & Sink Inventory
 Create `aidlc-docs/inception/reverse-engineering/data-source-sink-inventory.md`:
 
 ```markdown
@@ -157,7 +157,7 @@ Create `aidlc-docs/inception/reverse-engineering/data-source-sink-inventory.md`:
 |-------------|------|------------|--------|-----------|--------|-------|
 | [Name] | [API/DB/File/Stream] | [Tech] | [Format] | [Schedule] | [Size] | [Team] |
 
-## Data Sinks
+## Data Sinks  
 [All output destinations for processed data]
 
 | Sink Name | Type | Technology | Format | Update Pattern | Consumers | SLA |
@@ -165,58 +165,12 @@ Create `aidlc-docs/inception/reverse-engineering/data-source-sink-inventory.md`:
 | [Name] | [Warehouse/Lake/API] | [Tech] | [Format] | [Batch/Stream] | [Users] | [Time] |
 
 ## Data Lineage Map
-[Visual representation of data flow from sources to sinks]
+[Visual representation of data flow from sources to sinks - references main architecture]
 
-    ```mermaid
-    graph LR
-        A[Source 1] --> B[Transform 1]
-        C[Source 2] --> B
-        B --> D[Sink 1]
-        B --> E[Sink 2]
-    ```
-
-## Data Dependencies
-[Critical dependencies and upstream/downstream relationships]
+**See**: `data-flow-architecture.md` for detailed data movement flows
 ```
 
-## Step 6: Generate Data Quality & Monitoring Documentation
-
-Create `aidlc-docs/inception/reverse-engineering/data-quality-monitoring.md`:
-
-```markdown
-# Data Quality & Monitoring
-
-## Data Quality Rules
-[Validation rules and quality checks implemented]
-
-| Rule Name | Component | Rule Type | Threshold | Action on Failure |
-|-----------|-----------|-----------|-----------|-------------------|
-| [Name] | [Component] | [Completeness/Accuracy/etc.] | [Value] | [Alert/Stop] |
-
-## Monitoring & Alerting
-[Monitoring setup and alerting mechanisms]
-
-| Metric | Tool | Threshold | Alert Channel | Escalation |
-|--------|------|-----------|---------------|------------|
-| [Name] | [CloudWatch/Grafana] | [Value] | [Slack/Email] | [Process] |
-
-## Error Handling
-[Error handling patterns and retry mechanisms]
-
-| Component | Error Type | Retry Strategy | Fallback Action |
-|-----------|------------|----------------|-----------------|
-| [Name] | [Type] | [Strategy] | [Action] |
-
-## Data Freshness SLAs
-[Service level agreements for data freshness]
-
-| Data Product | Expected Freshness | Current Performance | Alert Threshold |
-|--------------|-------------------|-------------------|-----------------|
-| [Name] | [Time] | [Actual] | [Threshold] |
-```
-
-## Step 7: Generate Technology Stack Documentation
-
+### 5.2 Technology Stack Documentation  
 Create `aidlc-docs/inception/reverse-engineering/data-technology-stack.md`:
 
 ```markdown
@@ -251,183 +205,42 @@ Create `aidlc-docs/inception/reverse-engineering/data-technology-stack.md`:
 - **Data Lineage**: [DataHub/Apache Atlas]
 ```
 
-## Step 8: Generate Data Pipeline Dependencies Documentation
-
-Create `aidlc-docs/inception/reverse-engineering/data-pipeline-dependencies.md`:
-
-```markdown
-# Data Pipeline Dependencies
-
-## Pipeline Dependency Graph
-[Mermaid diagram showing pipeline dependencies and execution order]
-
-    ```mermaid
-    graph TD
-        A[Data Collection] --> B[Data Validation]
-        B --> C[Data Transformation]
-        C --> D[Data Loading]
-        D --> E[Data Quality Checks]
-    ```
-
-## Critical Path Analysis
-[Analysis of critical paths and bottlenecks in the pipeline]
-
-## Upstream Dependencies
-[External systems and data sources that this pipeline depends on]
-
-## Downstream Dependencies
-[Systems and processes that depend on this pipeline's output]
-
-## Failure Impact Analysis
-[Impact analysis of component failures on downstream systems]
-
-# Code Structure
-
-## Build System
-- **Type**: [Maven/Gradle/npm/Brazil]
-- **Configuration**: [Key build files and settings]
-
-## Key Classes/Modules
-[Mermaid class diagram or module hierarchy]
-
-## Design Patterns
-### [Pattern Name]
-- **Location**: [Where used]
-- **Purpose**: [Why used]
-- **Implementation**: [How implemented]
-
-## Critical Dependencies
-### [Dependency Name]
-- **Version**: [Version number]
-- **Usage**: [How and where used]
-- **Purpose**: [Why needed]
-```
-
-## Step 4: Generate API Documentation
-
-Create `aidlc-docs/inception/reverse-engineering/api-documentation.md`:
+### 5.3 Data Quality & Monitoring Documentation
+Create `aidlc-docs/inception/reverse-engineering/data-quality-monitoring.md`:
 
 ```markdown
-# API Documentation
+# Data Quality & Monitoring
 
-## REST APIs
-### [Endpoint Name]
-- **Method**: [GET/POST/PUT/DELETE]
-- **Path**: [/api/path]
-- **Purpose**: [What it does]
-- **Request**: [Request format]
-- **Response**: [Response format]
+## Data Quality Rules
+[Validation rules and quality checks implemented]
 
-## Internal APIs
-### [Interface/Class Name]
-- **Methods**: [List with signatures]
-- **Parameters**: [Parameter descriptions]
-- **Return Types**: [Return type descriptions]
+| Rule Name | Component | Rule Type | Threshold | Action on Failure |
+|-----------|-----------|-----------|-----------|-------------------|
+| [Name] | [Component] | [Completeness/Accuracy/etc.] | [Value] | [Alert/Stop] |
 
-## Data Models
-### [Model Name]
-- **Fields**: [Field descriptions]
-- **Relationships**: [Related models]
-- **Validation**: [Validation rules]
+## Monitoring & Alerting
+[Monitoring setup and alerting mechanisms]
+
+| Metric | Tool | Threshold | Alert Channel | Escalation |
+|--------|------|-----------|---------------|------------|
+| [Name] | [CloudWatch/Grafana] | [Value] | [Slack/Email] | [Process] |
+
+## Error Handling
+[Error handling patterns and retry mechanisms]
+
+| Component | Error Type | Retry Strategy | Fallback Action |
+|-----------|------------|----------------|-----------------|
+| [Name] | [Type] | [Strategy] | [Action] |
+
+## Data Freshness SLAs
+[Service level agreements for data freshness]
+
+| Data Product | Expected Freshness | Current Performance | Alert Threshold |
+|--------------|-------------------|-------------------|-----------------|
+| [Name] | [Time] | [Actual] | [Threshold] |
 ```
 
-## Step 5: Generate Component Inventory
-
-Create `aidlc-docs/inception/reverse-engineering/component-inventory.md`:
-
-```markdown
-# Component Inventory
-
-## Application Packages
-- [Package name] - [Purpose]
-
-## Infrastructure Packages
-- [Package name] - [CDK/Terraform] - [Purpose]
-
-## Shared Packages
-- [Package name] - [Models/Utilities/Clients] - [Purpose]
-
-## Test Packages
-- [Package name] - [Integration/Load/Unit] - [Purpose]
-
-## Total Count
-- **Total Packages**: [Number]
-- **Application**: [Number]
-- **Infrastructure**: [Number]
-- **Shared**: [Number]
-- **Test**: [Number]
-```
-
-## Step 6: Generate Technology Stack Documentation
-
-Create `aidlc-docs/inception/reverse-engineering/technology-stack.md`:
-
-```markdown
-# Technology Stack
-
-## Programming Languages
-- [Language] - [Version] - [Usage]
-
-## Frameworks
-- [Framework] - [Version] - [Purpose]
-
-## Infrastructure
-- [Service] - [Purpose]
-
-## Build Tools
-- [Tool] - [Version] - [Purpose]
-
-## Testing Tools
-- [Tool] - [Version] - [Purpose]
-```
-
-## Step 7: Generate Dependencies Documentation
-
-Create `aidlc-docs/inception/reverse-engineering/dependencies.md`:
-
-```markdown
-# Dependencies
-
-## Internal Dependencies
-[Mermaid diagram showing package dependencies]
-
-### [Package A] depends on [Package B]
-- **Type**: [Compile/Runtime/Test]
-- **Reason**: [Why dependency exists]
-
-## External Dependencies
-### [Dependency Name]
-- **Version**: [Version]
-- **Purpose**: [Why used]
-- **License**: [License type]
-```
-
-## Step 8: Generate Code Quality Assessment
-
-Create `aidlc-docs/inception/reverse-engineering/code-quality-assessment.md`:
-
-```markdown
-# Code Quality Assessment
-
-## Test Coverage
-- **Overall**: [Percentage or Good/Fair/Poor/None]
-- **Unit Tests**: [Status]
-- **Integration Tests**: [Status]
-
-## Code Quality Indicators
-- **Linting**: [Configured/Not configured]
-- **Code Style**: [Consistent/Inconsistent]
-- **Documentation**: [Good/Fair/Poor]
-
-## Technical Debt
-- [Issue description and location]
-
-## Patterns and Anti-patterns
-- **Good Patterns**: [List]
-- **Anti-patterns**: [List with locations]
-```
-
-## Step 9: Create Timestamp File
+## Step 6: Create Timestamp File
 
 Create `aidlc-docs/inception/reverse-engineering/reverse-engineering-timestamp.md`:
 
@@ -435,49 +248,62 @@ Create `aidlc-docs/inception/reverse-engineering/reverse-engineering-timestamp.m
 # Reverse Engineering Metadata
 
 **Analysis Date**: [ISO timestamp]
-**Analyzer**: AI-DLC
+**Analyzer**: AI-DLC Data Engineering
 **Workspace**: [Workspace path]
+**Scan Configuration**: Based on approved scan-configuration.md
 **Total Files Analyzed**: [Number]
 
 ## Artifacts Generated
-- [x] architecture.md
-- [x] code-structure.md
-- [x] api-documentation.md
-- [x] component-inventory.md
-- [x] technology-stack.md
-- [x] dependencies.md
-- [x] code-quality-assessment.md
+- [x] data-flow-architecture.md (Primary - data movement focused)
+- [x] data-processing-details.md (Detailed - processing logic & business context)
+- [x] data-source-sink-inventory.md (Supporting)
+- [x] data-technology-stack.md (Supporting)
+- [x] data-quality-monitoring.md (Supporting)
+
+## Analysis Scope
+- **Full Analysis Files**: [Count and types]
+- **Code+Comments Files**: [Count and types]  
+- **Code Only Files**: [Count and types]
+- **Excluded Files**: [Count and reasons]
 ```
 
-## Step 10: Update State Tracking
+## Step 7: Update State Tracking
 
 Update `aidlc-docs/aidlc-state.md`:
 
 ```markdown
 ## Reverse Engineering Status
-- [x] Reverse Engineering - Completed on [timestamp]
+- [x] Pipeline Discovery & Scan Planning - Completed on [timestamp]
+- [x] Data Reverse Engineering - Completed on [timestamp]
 - **Artifacts Location**: aidlc-docs/inception/reverse-engineering/
+- **Primary Document**: data-flow-architecture.md
+- **Detailed Analysis**: data-processing-details.md
 ```
 
-## Step 11: Present Completion Message to User
+## Step 8: Present Completion Message to User
 
 ```markdown
-# 🔍 Reverse Engineering Complete
+# 🔍 Data Pipeline Reverse Engineering Complete
 
-[AI-generated summary of key findings from analysis in the form of bullet points]
+**Analysis Summary:**
+- **Primary Focus**: Data movement flows and infrastructure architecture
+- **Files Analyzed**: [Number] files across [categories]
+- **Key Findings**: [AI-generated bullet points of main data flows and components]
 
 > **📋 <u>**REVIEW REQUIRED:**</u>**  
-> Please examine the reverse engineering artifacts at: `aidlc-docs/inception/reverse-engineering/`
+> **Primary Document**: `aidlc-docs/inception/reverse-engineering/data-flow-architecture.md`
+> **Detailed Analysis**: `aidlc-docs/inception/reverse-engineering/data-processing-details.md`
+> **Supporting Docs**: Source inventory, technology stack, quality monitoring
 
 > **🚀 <u>**WHAT'S NEXT?**</u>**
 >
 > **You may:**
 >
-> 🔧 **Request Changes** - Ask for modifications to the reverse engineering analysis if required
+> 🔧 **Request Changes** - Ask for modifications to the analysis if required
 > ✅ **Approve & Continue** - Approve analysis and proceed to **Requirements Analysis**
 ```
 
-## Step 12: Wait for User Approval
+## Step 9: Wait for User Approval
 
 - **MANDATORY**: Do not proceed until user explicitly approves
 - **MANDATORY**: Log user's response in audit.md with complete raw input
